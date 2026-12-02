@@ -47,6 +47,7 @@ jobs:
           make generate
           (cd service && go mod tidy)
           git diff --exit-code service/go.mod service/go.sum
+          test -z "$(git status --porcelain service/gen)" || { echo 'service/gen is stale; run make generate and commit'; git status --porcelain service/gen; exit 1; }
           make -wC service test
           make -wC service build
           make -wC frontend build
